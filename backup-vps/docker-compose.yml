@@ -1,0 +1,20 @@
+# Backup diário do Supabase. Passo a passo em GUIA.md.
+# Usa a imagem oficial do Postgres 17, que já traz o pg_dump; não precisa construir nada.
+name: backup-supabase
+services:
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./scripts:/app:ro
+      - ./backups:/backups
+    entrypoint: ["bash"]
+    command: ["/app/agenda.sh"]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "3" }
