@@ -26,7 +26,7 @@ Você vai precisar de uma VPS com Ubuntu ou Debian, de um projeto Supabase com P
 - Copia o esquema `public` e os logins (`auth.users` e `auth.identities`). Outros esquemas, Storage, Edge Functions e segredos ficam de fora.
 - Restaurar troca **todos** os dados e logins do projeto de destino.
 - As cópias não são criptografadas. Proteja o acesso à VPS.
-- Até a publicação, a cópia e a restauração foram testadas num Supabase local, com dados fictícios.
+- Testado em dezembro de 2026, com Ubuntu 24.04 e PostgreSQL 17: cópia automática e restauração completa num projeto Supabase de teste, com dados fictícios, a partir de uma VPS.
 
 ## Cuidado se você fizer um fork
 

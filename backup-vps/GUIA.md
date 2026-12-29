@@ -25,6 +25,12 @@ Baixe este repositório em **Code > Download ZIP** e extraia. Abra o PowerShell 
 scp -r backup-vps root@IP_DA_VPS:/opt/
 ```
 
+**Se o `scp` recusar a senha**, dá para fazer sem ele. Abra o terminal da VPS pelo painel da empresa onde você a contratou e baixe os arquivos direto do GitHub:
+
+```
+cd /opt && curl -fsSL https://github.com/Juliodelemos/backup-supabase-vps/archive/refs/heads/main.tar.gz | tar xz && mv backup-supabase-vps-main/backup-vps .
+```
+
 ## 3. Entrar na VPS e conferir o Docker
 
 ```
@@ -47,7 +53,7 @@ bash configurar.sh
 
 Ele pergunta três coisas:
 
-- **Host** e **User**: no Supabase, abra o projeto de **teste**, clique em **Connect** e escolha **Session pooler**.
+- **Host** e **User**: no Supabase, abra o projeto de **teste**, clique em **Connect**, depois em **Direct**, e escolha **Session pooler**. O Host é o pedaço entre o `@` e o `:5432`.
 - **Endereço de aviso**: o do passo 1.
 
 No fim aparece um texto em SQL. Copie tudo entre as duas linhas tracejadas, cole no **SQL Editor** do mesmo projeto e clique em **Run**. O resultado deve mostrar `backup_vps` com as três colunas em `true`. Depois apague esse texto do SQL Editor, porque ele tem a senha.
