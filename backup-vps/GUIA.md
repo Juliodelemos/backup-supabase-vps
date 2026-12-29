@@ -13,7 +13,8 @@ Você vai instalar primeiro apontando para o projeto de **teste** e, com tudo ce
 1. Crie uma conta gratuita em <https://healthchecks.io>.
 2. Crie um "check" com o nome `Backup`.
 3. Em **Schedule**, coloque **Period: 1 day** e **Grace Time: 2 hours**.
-4. Copie o endereço do check (começa com `https://hc-ping.com/`). Você vai usá-lo no passo 4.
+4. Na lista de checks, confira a coluna **Integrations**: o `@` do seu check precisa estar **azul**. Se estiver cinza, clique nele. Cinza quer dizer que o e-mail está desligado.
+5. Copie o endereço do check (começa com `https://hc-ping.com/`). Você vai usá-lo no passo 4.
 
 A VPS só manda para lá "deu certo" ou "falhou". Nenhum dado do banco sai por esse caminho.
 
